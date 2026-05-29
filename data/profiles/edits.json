@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "bestie:profile:name": "DELULU",
+    "bestie:hero:title": "TESTING",
+    "bestie:watch:0:caption": "TESTING 2",
+    "bestie:card:0:title": "VIDEO",
+    "bestie:card:0:description": "The scenes that still feel soft around the edges.",
+    "bestie:card:1:title": "MOYE MOYE",
+    "bestie:card:1:description": "Everything loud, bright, and impossible to explain.",
+    "bestie:hero:label": "YUK"
+  },
+  "media": {
+    "bestie:profile:avatar": {
+      "src": "/uploads/bestie_profile_avatar.png",
+      "kind": "image"
+    },
+    "bestie:hero:media": {
+      "src": "/uploads/bestie_hero_media.png",
+      "kind": "image"
+    },
+    "bestie:watch:0:media": {
+      "src": "/uploads/bestie_watch_0_media.png",
+      "kind": "image"
+    },
+    "bestie:card:0:poster": {
+      "src": "/uploads/bestie_card_0_poster.png",
+      "kind": "image"
+    },
+    "bestie:card:0:preview-video": {
+      "src": "/uploads/bestie_card_0_preview-video.mp4",
+      "kind": "video",
+      "poster": "/uploads/bestie_card_0_preview-video.mp4"
+    },
+    "bestie:story:0:media": {
+      "src": "/uploads/bestie_story_0_media.png",
+      "kind": "image"
+    }
+  }
+}

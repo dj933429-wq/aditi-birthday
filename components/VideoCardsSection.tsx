@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import type { VideoCardContent } from "@/data/profiles/types";
 import { loadStoredMedia, saveStoredMedia } from "@/lib/devMediaStore";
+import { saveText } from "@/lib/devTextStore";
 
 type VideoCardsSectionProps = {
   cards: VideoCardContent[];
@@ -58,8 +59,7 @@ const VideoPreviewCard = memo(function VideoPreviewCard({ card, index, profileSl
 
   const activeVideo = draftVideo ?? committedVideo;
   const activePoster = draftPoster ?? committedPoster;
-  const activeTitle = isEditingCard ? draftTitle : committedTitle;
-  const activeDescription = isEditingCard ? draftDescription : committedDescription;
+  // We render committedTitle and committedDescription directly to prevent contentEditable caret resets
   const posterEditKey = `${profileSlug}:card:${index}:poster`;
   const previewEditKey = `${profileSlug}:card:${index}:preview-video`;
 
@@ -148,6 +148,12 @@ const VideoPreviewCard = memo(function VideoPreviewCard({ card, index, profileSl
 
       const nextTitle = draftTitle.trim() || committedTitle;
       const nextDescription = draftDescription.trim() || committedDescription;
+
+      const titleEditKey = `${profileSlug}:card:${index}:title`;
+      const descEditKey = `${profileSlug}:card:${index}:description`;
+      await saveText(titleEditKey, nextTitle);
+      await saveText(descEditKey, nextDescription);
+
       setCommittedTitle(nextTitle);
       setCommittedDescription(nextDescription);
       setDraftTitle(nextTitle);
@@ -343,6 +349,7 @@ const VideoPreviewCard = memo(function VideoPreviewCard({ card, index, profileSl
         </div>
       ) : null}
       <h3
+        key={isEditingCard ? "editing-title" : "static-title"}
         contentEditable={editorEnabled && isEditingCard}
         suppressContentEditableWarning
         spellCheck={false}
@@ -350,9 +357,10 @@ const VideoPreviewCard = memo(function VideoPreviewCard({ card, index, profileSl
         onKeyDown={onEditableTextKeyDown}
         aria-label={isEditingCard ? "Editing video card title" : undefined}
       >
-        {activeTitle}
+        {committedTitle}
       </h3>
       <p
+        key={isEditingCard ? "editing-desc" : "static-desc"}
         contentEditable={editorEnabled && isEditingCard}
         suppressContentEditableWarning
         spellCheck={false}
@@ -360,7 +368,7 @@ const VideoPreviewCard = memo(function VideoPreviewCard({ card, index, profileSl
         onKeyDown={onEditableTextKeyDown}
         aria-label={isEditingCard ? "Editing video card description" : undefined}
       >
-        {activeDescription}
+        {committedDescription}
       </p>
     </motion.article>
   );

@@ -48,21 +48,42 @@ async function withStore<T>(mode: IDBTransactionMode, action: (store: IDBObjectS
   });
 }
 
-export async function loadStoredMedia(key: string) {
-  return withStore<StoredMedia | undefined>("readonly", (store) => store.get(key));
+export async function loadStoredMedia(key: string): Promise<StoredMedia | undefined> {
+  // Returns undefined because edits are server-merged
+  return undefined;
 }
 
 export async function saveStoredMedia(key: string, file: File, kind: MediaKind) {
-  const record: StoredMedia = {
-    key,
-    blob: file,
-    kind,
-    name: file.name,
-    updatedAt: Date.now()
-  };
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("key", key);
+  formData.append("kind", kind);
 
-  await withStore<IDBValidKey>("readwrite", (store) => store.put(record));
-  window.dispatchEvent(new CustomEvent("storyflix:media-saved", { detail: { key } }));
+  try {
+    const response = await fetch("/api/upload-media", {
+      method: "POST",
+      body: formData,
+    });
 
-  return record;
+    if (!response.ok) {
+      throw new Error("Failed to upload media");
+    }
+
+    const data = await response.json();
+    
+    // Dispatch custom event to let client components know media was updated
+    window.dispatchEvent(new CustomEvent("storyflix:media-saved", { detail: { key } }));
+
+    return {
+      key,
+      blob: file,
+      kind,
+      name: file.name,
+      updatedAt: Date.now(),
+      src: data.src
+    };
+  } catch (error) {
+    console.error("Error saving media:", error);
+    throw error;
+  }
 }

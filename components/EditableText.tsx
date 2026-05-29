@@ -119,6 +119,7 @@ export function EditableText({
   return (
     <span className={`editable-text-wrap ${isEditing ? "is-editing" : ""}`}>
       <Tag
+        key={isEditing ? "editing" : "static"}
         ref={textRef as never}
         className={className}
         id={id}
@@ -126,15 +127,17 @@ export function EditableText({
         suppressContentEditableWarning
         onInput={onInput}
         onKeyDown={onKeyDown}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (!isEditing) {
+            startEditing();
+          }
+        }}
         spellCheck={false}
         aria-label={isEditing ? `Editing ${label}` : undefined}
+        style={{ cursor: isEditing ? "text" : "pointer" }}
       >
-        {/* 
-          IMPORTANT: We only render the text via React when NOT editing.
-          When editing, the browser's native contentEditable takes over.
-          This prevents React from re-rendering the text node and resetting the caret.
-        */}
-        {!isEditing ? committedValue : undefined}
+        {committedValue}
       </Tag>
       <span className="text-edit-controls" aria-label={`Edit ${label}`}>
         {isEditing ? (

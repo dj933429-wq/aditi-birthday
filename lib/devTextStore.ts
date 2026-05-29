@@ -9,26 +9,33 @@ export type TextStore = {
 };
 
 /**
- * Saves a single text field to localStorage and triggers a backup.
+ * Saves a single text field to the server filesystem database.
  */
-export function saveText(editKey: string, value: string) {
+export async function saveText(editKey: string, value: string) {
   if (typeof window === "undefined") return;
 
-  const storageKey = `${TEXT_PREFIX}${editKey}`;
-  localStorage.setItem(storageKey, value);
+  try {
+    const response = await fetch("/api/save-text", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ key: editKey, value }),
+    });
 
-  // Trigger a backup snapshot
-  createBackupSnapshot();
+    if (!response.ok) {
+      console.error("Failed to save text to server");
+    }
+  } catch (error) {
+    console.error("Error saving text:", error);
+  }
 }
 
 /**
- * Loads a single text field from localStorage.
+ * Loads a single text field (returns null since edits are server-merged).
  */
 export function loadText(editKey: string): string | null {
-  if (typeof window === "undefined") return null;
-
-  const storageKey = `${TEXT_PREFIX}${editKey}`;
-  return localStorage.getItem(storageKey);
+  return null;
 }
 
 /**

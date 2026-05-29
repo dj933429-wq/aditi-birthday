@@ -4,3 +4,4 @@ out/
 *.tsbuildinfo
 *.log
 .env*.local
+public/uploads/

@@ -12,7 +12,7 @@ export function ProfileTransitionOverlay({ isVisible }: ProfileTransitionOverlay
     >
       <div className="profile-transition-vignette" />
       <div className="profile-transition-copy">
-        <p>Happy Birthday ThulThul🐼</p>
+        <p>Happy Birthday Aditi🐼</p>
         <span>Tonight's story is yours.</span>
       </div>
     </div>
